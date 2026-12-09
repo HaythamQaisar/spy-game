@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Spy Game</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Spy Game">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <div class="sound-controls">
+
+            <button id="sound-toggle" class="sound-toggle">
+                🔊 SOUND ON
+            </button>
+
+            <button id="volume-toggle" class="volume-toggle">
+                ⚙ VOLUME
+            </button>
+
+            <div class="volume-control hidden">
+                <label for="volume-slider">VOLUME</label>
+
+                <input
+                    type="range"
+                    id="volume-slider"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value="100"
+                >
+
+                <span id="volume-value">100%</span>
+            </div>
+
+        </div>
+
+        <div class="spy-icon">🕵️</div>
+
+        <h1>SPY GAME</h1>
+
+        <p>Can you find the spy?</p>
+
+        <button id="start-button">START GAME</button>
+
+    </div>
+
+    <div id="setup-screen" class="screen">
+
+        <h2>SET UP YOUR GAME</h2>
+
+        <p>How many players are playing?</p>
+
+        <input
+            type="number"
+            id="player-count"
+            min="3"
+            placeholder="Number of players"
+        >
+
+        <button id="player-count-button">CONTINUE</button>
+
+    </div>
+
+    <div id="players-screen" class="screen">
+
+        <h2>PLAYER NAMES</h2>
+
+        <p>Enter the name of each player.</p>
+
+        <div id="player-inputs"></div>
+
+        <button id="players-continue-button">CONTINUE</button>
+
+    </div>
+
+    <div id="spy-screen" class="screen">
+
+        <h2>SPY CONFIGURATION</h2>
+
+        <p>How many spies do you want?</p>
+
+        <input
+            type="number"
+            id="spy-count"
+            min="1"
+            placeholder="Number of spies"
+        >
+
+        <p id="spy-limit"></p>
+
+        <button id="spy-continue-button">CONTINUE</button>
+
+    </div>
+
+        <div id="word-pack-screen" class="screen">
+
+        <div class="round-badge" id="word-pack-round">
+            ROUND 1
+        </div>
+
+        <h2>CHOOSE WORD PACK</h2>
+
+        <p>Choose a category for this round.</p>
+
+        <div id="word-pack-options">
+
+            <button class="word-pack-button" data-pack="fruits">
+                🍎
+                <span>FRUITS</span>
+            </button>
+
+            <button class="word-pack-button" data-pack="animals">
+                🦁
+                <span>ANIMALS</span>
+            </button>
+
+            <div id="custom-pack-list"></div>
+
+            <button id="custom-pack-button" class="word-pack-button">
+                ✏️
+                <span>CUSTOM PACK</span>
+            </button>
+
+        </div>
+
+        <button id="word-pack-continue-button">CONTINUE</button>
+
+    </div>
+
+
+    <div id="custom-pack-screen" class="screen">
+
+        <h2>CREATE CUSTOM PACK</h2>
+
+        <p>Create your own word category.</p>
+
+        <input
+            type="text"
+            id="custom-pack-name"
+            placeholder="Pack name"
+        >
+
+        <h3>Enter your words</h3>
+
+        <p>Separate words with commas.</p>
+
+        <textarea
+            id="custom-pack-words"
+            placeholder="Example: Canada, Japan, Brazil, Egypt"
+        ></textarea>
+
+        <div>
+            <button id="custom-pack-back-button">BACK</button>
+            <button id="custom-pack-save-button">SAVE PACK</button>
+        </div>
+
+    </div>
+
+    <div id="round-screen" class="screen">
+
+        <div class="round-badge" id="round-ready-number">
+            ROUND 1
+        </div>
+
+        <h2>ROUND READY</h2>
+
+        <p id="round-info"></p>
+
+        <button id="start-round-button">
+            START ROUND
+        </button>
+
+    </div>
+
+    <div id="role-screen" class="screen">
+
+        <div class="role-round-badge" id="role-round-badge">
+            ROUND 1
+        </div>
+
+        <div class="role-player-icon">
+            👤
+        </div>
+
+        <h2 id="role-title"></h2>
+
+        <p id="role-message"></p>
+
+        <button id="role-button"></button>
+
+    </div>
+
+    <div id="recap-screen" class="screen">
+
+        <h2>ROUND COMPLETE</h2>
+
+        <p>Here is what happened...</p>
+
+        <div id="spies-recap"></div>
+
+        <div id="normal-recap"></div>
+
+        <div id="word-recap"></div>
+
+        <button id="play-again-button">
+            PLAY AGAIN
+        </button>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
