@@ -65,9 +65,10 @@
         <p>How many players are playing?</p>
 
         <input
-            type="number"
+            type="text"
             id="player-count"
-            min="3"
+            inputmode="numeric"
+            pattern="[0-9]*"
             placeholder="Number of players"
         >
 
@@ -94,9 +95,10 @@
         <p>How many spies do you want?</p>
 
         <input
-            type="number"
+            type="text"
             id="spy-count"
-            min="1"
+            inputmode="numeric"
+            pattern="[0-9]*"
             placeholder="Number of spies"
         >
 
