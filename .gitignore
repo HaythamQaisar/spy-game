@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+.vscode/
+
+# Native iOS project
+ios/
+
+# Generated Capacitor web assets
+www/
+
+# Local Python game
+game.py
+
+# Local Node.js configuration
+package.json
+package-lock.json
+capacitor.config.json
