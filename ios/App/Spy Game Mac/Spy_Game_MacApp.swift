@@ -13,9 +13,6 @@ import AppKit
 struct Spy_Game_MacApp: App {
 
     init() {
-        if let appIcon = NSImage(named: NSImage.Name("AppIcon")) {
-            NSApplication.shared.applicationIconImage = appIcon
-        }
     }
 
     var body: some Scene {
