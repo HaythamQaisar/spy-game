@@ -2,11 +2,8 @@ node_modules/
 .DS_Store
 .vscode/
 
-# Native iOS project
-ios/
-
 # Generated Capacitor web assets
-www/
+/www/
 
 # Local Python game
 game.py
