@@ -14,6 +14,23 @@ const spyScreen = document.getElementById("spy-screen");
 
 const spyCountInput = document.getElementById("spy-count");
 
+function restrictToPositiveInteger(input) {
+
+    input.addEventListener("input", function () {
+
+        let value = input.value.replace(/\D/g, "");
+
+        value = value.replace(/^0+/, "");
+
+        input.value = value;
+
+    });
+
+}
+
+restrictToPositiveInteger(playerCountInput);
+restrictToPositiveInteger(spyCountInput);
+
 const spyLimitText = document.getElementById("spy-limit");
 
 const spyContinueButton = document.getElementById("spy-continue-button");
@@ -48,6 +65,9 @@ const customPackSaveButton =
 
 const customPackList =
     document.getElementById("custom-pack-list");
+
+const customPackEmojiPicker =
+    document.getElementById("custom-pack-emoji-picker");
 
 const roundScreen =
     document.getElementById("round-screen");
@@ -122,6 +142,10 @@ const wordPacks = {
 
 let selectedPack = null;
 
+const customPackEmojis = {};
+
+let selectedCustomPackEmoji = "📦";
+
 let players = [];
 
 let spiesAssigned = [];
@@ -181,11 +205,21 @@ startButton.addEventListener("click", function () {
 });
 
 
+
 playerCountButton.addEventListener("click", function () {
 
-    const playerCount = Number(playerCountInput.value);
+    const playerCountValue = playerCountInput.value.trim();
 
-    if (playerCount < 3) {
+    if (!/^[1-9]\d*$/.test(playerCountValue)) {
+
+        alert("Please enter a valid positive whole number!");
+
+        return;
+    }
+
+    const playerCount = Number(playerCountValue);
+
+    if (!Number.isSafeInteger(playerCount) || playerCount < 3) {
 
         alert("You need at least 3 players!");
 
@@ -223,6 +257,7 @@ playerCountButton.addEventListener("click", function () {
 
 });
 
+
 playersContinueButton.addEventListener("click", function () {
 
     const nameInputs = document.querySelectorAll(".player-name");
@@ -252,18 +287,34 @@ playersContinueButton.addEventListener("click", function () {
 
 spyContinueButton.addEventListener("click", function () {
 
-    spiesCount = Number(spyCountInput.value);
+    const spyCountValue = spyCountInput.value.trim();
 
-    const playerCount = players.length;
+    if (!/^[1-9]\d*$/.test(spyCountValue)) {
 
-    if (spiesCount < 1) {
+        alert("Please enter a valid positive whole number!");
+
+        return;
+    }
+
+    const newSpiesCount = Number(spyCountValue);
+
+    if (!Number.isSafeInteger(newSpiesCount)) {
+
+        alert("Please enter a smaller number of spies.");
+
+        return;
+    }
+
+    if (newSpiesCount < 1) {
 
         alert("You need at least 1 spy.");
 
         return;
     }
 
-    if (spiesCount >= playerCount / 2) {
+    const playerCount = players.length;
+
+    if (newSpiesCount >= playerCount / 2) {
 
         alert(
             "Too many spies! Spies must be fewer than the normal players."
@@ -271,6 +322,8 @@ spyContinueButton.addEventListener("click", function () {
 
         return;
     }
+
+    spiesCount = newSpiesCount;
 
     console.log("Number of spies:", spiesCount);
 
@@ -343,6 +396,28 @@ customPackButton.addEventListener("click", function () {
 
 });
 
+customPackEmojiPicker.addEventListener("click", function (event) {
+
+    const emojiButton = event.target.closest(".emoji-option");
+
+    if (!emojiButton) {
+        return;
+    }
+
+    customPackEmojiPicker
+        .querySelectorAll(".emoji-option")
+        .forEach(function (button) {
+
+            button.classList.remove("selected");
+
+        });
+
+    emojiButton.classList.add("selected");
+
+    selectedCustomPackEmoji = emojiButton.dataset.emoji;
+
+});
+
 customPackBackButton.addEventListener("click", function () {
 
     switchScreen(customPackScreen, wordPackScreen);
@@ -387,6 +462,8 @@ customPackSaveButton.addEventListener("click", function () {
 
     wordPacks[packName] = words;
 
+    customPackEmojis[packName] = selectedCustomPackEmoji;
+
     displayCustomPacks();
 
     console.log("Custom pack created:", wordPacks[packName]);
@@ -414,8 +491,10 @@ function displayCustomPacks() {
 
         button.dataset.pack = packName;
 
+        const packEmoji = customPackEmojis[packName] || "📦";
+
         button.innerHTML = `
-            📦
+            ${packEmoji}
             <span>${packName.toUpperCase()}</span>
         `;
 

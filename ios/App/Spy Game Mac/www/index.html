@@ -65,9 +65,10 @@
         <p>How many players are playing?</p>
 
         <input
-            type="number"
+            type="text"
             id="player-count"
-            min="3"
+            inputmode="numeric"
+            pattern="[0-9]*"
             placeholder="Number of players"
         >
 
@@ -94,9 +95,10 @@
         <p>How many spies do you want?</p>
 
         <input
-            type="number"
+            type="text"
             id="spy-count"
-            min="1"
+            inputmode="numeric"
+            pattern="[0-9]*"
             placeholder="Number of spies"
         >
 
@@ -153,6 +155,40 @@
             id="custom-pack-name"
             placeholder="Pack name"
         >
+
+        <h3>Choose an emoji</h3>
+
+        <div id="custom-pack-emoji-picker">
+
+            <button type="button" class="emoji-option selected" data-emoji="📦">📦</button>
+            <button type="button" class="emoji-option" data-emoji="🌍">🌍</button>
+            <button type="button" class="emoji-option" data-emoji="🐾">🐾</button>
+            <button type="button" class="emoji-option" data-emoji="🍕">🍕</button>
+            <button type="button" class="emoji-option" data-emoji="⚽">⚽</button>
+            <button type="button" class="emoji-option" data-emoji="🎮">🎮</button>
+
+            <button type="button" class="emoji-option" data-emoji="🚀">🚀</button>
+            <button type="button" class="emoji-option" data-emoji="🎵">🎵</button>
+            <button type="button" class="emoji-option" data-emoji="🏆">🏆</button>
+            <button type="button" class="emoji-option" data-emoji="🌸">🌸</button>
+            <button type="button" class="emoji-option" data-emoji="🦁">🦁</button>
+            <button type="button" class="emoji-option" data-emoji="🍔">🍔</button>
+
+            <button type="button" class="emoji-option" data-emoji="🌳">🌳</button>
+            <button type="button" class="emoji-option" data-emoji="✈️">✈️</button>
+            <button type="button" class="emoji-option" data-emoji="🏀">🏀</button>
+            <button type="button" class="emoji-option" data-emoji="💎">💎</button>
+            <button type="button" class="emoji-option" data-emoji="🎨">🎨</button>
+            <button type="button" class="emoji-option" data-emoji="🐱">🐱</button>
+
+            <button type="button" class="emoji-option" data-emoji="🍎">🍎</button>
+            <button type="button" class="emoji-option" data-emoji="🌊">🌊</button>
+            <button type="button" class="emoji-option" data-emoji="🎬">🎬</button>
+            <button type="button" class="emoji-option" data-emoji="👑">👑</button>
+            <button type="button" class="emoji-option" data-emoji="🔥">🔥</button>
+            <button type="button" class="emoji-option" data-emoji="⭐">⭐</button>
+
+        </div>
 
         <h3>Enter your words</h3>
 

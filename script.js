@@ -66,6 +66,9 @@ const customPackSaveButton =
 const customPackList =
     document.getElementById("custom-pack-list");
 
+const customPackEmojiPicker =
+    document.getElementById("custom-pack-emoji-picker");
+
 const roundScreen =
     document.getElementById("round-screen");
 
@@ -138,6 +141,10 @@ const wordPacks = {
 };
 
 let selectedPack = null;
+
+const customPackEmojis = {};
+
+let selectedCustomPackEmoji = "📦";
 
 let players = [];
 
@@ -389,6 +396,28 @@ customPackButton.addEventListener("click", function () {
 
 });
 
+customPackEmojiPicker.addEventListener("click", function (event) {
+
+    const emojiButton = event.target.closest(".emoji-option");
+
+    if (!emojiButton) {
+        return;
+    }
+
+    customPackEmojiPicker
+        .querySelectorAll(".emoji-option")
+        .forEach(function (button) {
+
+            button.classList.remove("selected");
+
+        });
+
+    emojiButton.classList.add("selected");
+
+    selectedCustomPackEmoji = emojiButton.dataset.emoji;
+
+});
+
 customPackBackButton.addEventListener("click", function () {
 
     switchScreen(customPackScreen, wordPackScreen);
@@ -433,6 +462,8 @@ customPackSaveButton.addEventListener("click", function () {
 
     wordPacks[packName] = words;
 
+    customPackEmojis[packName] = selectedCustomPackEmoji;
+
     displayCustomPacks();
 
     console.log("Custom pack created:", wordPacks[packName]);
@@ -460,8 +491,10 @@ function displayCustomPacks() {
 
         button.dataset.pack = packName;
 
+        const packEmoji = customPackEmojis[packName] || "📦";
+
         button.innerHTML = `
-            📦
+            ${packEmoji}
             <span>${packName.toUpperCase()}</span>
         `;
 
